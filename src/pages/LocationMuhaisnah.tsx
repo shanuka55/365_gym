@@ -44,6 +44,7 @@ import hero640 from "@/assets/muhaisnah-hero-640.webp";
 import hero1280 from "@/assets/muhaisnah-hero-1280.webp";
 
 import img_01 from "@/assets/365 FITNESS GYM MUHASNAH 01.webp";
+import muhaisnahWellness from "@/assets/muhaisnah-gym-wellness.png";
 import img_02 from "@/assets/365 FITNESS GYM MUHASNAH 02.webp";
 import img_03 from "@/assets/365 FITNESS GYM MUHASNAH 03.webp";
 import img_04 from "@/assets/365 FITNESS GYM MUHASNAH 04.webp";
@@ -123,6 +124,7 @@ const muhaisnahSeoSchema = {
 };
 
 const muhaisnahGalleryImages = [
+  { src: muhaisnahWellness, alt: "Muhaisnah gym floor and wellness facilities" },
   { src: img_01, alt: "Muhaisnah Branch Interior" },
   { src: img_02, alt: "Muhaisnah Branch Interior" },
   { src: img_03, alt: "Muhaisnah Branch Interior" },

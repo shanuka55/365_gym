@@ -16,6 +16,7 @@ import muhaisnah09 from "@/assets/IMG_Muhasnah_09.webp";
 import muhaisnah10 from "@/assets/IMG_Muhasnah_10.webp";
 import muhaisnah12 from "@/assets/IMG_Muhasnah_12.webp";
 import muhaisnahGym01 from "@/assets/365 FITNESS GYM MUHASNAH 01.webp";
+import muhaisnahWellness from "@/assets/muhaisnah-gym-wellness.png";
 import muhaisnahGym02 from "@/assets/365 FITNESS GYM MUHASNAH 02.webp";
 import muhaisnahGym03 from "@/assets/365 FITNESS GYM MUHASNAH 03.webp";
 import muhaisnahGym04 from "@/assets/365 FITNESS GYM MUHASNAH 04.webp";
@@ -34,6 +35,7 @@ import { useState } from "react";
 import { X } from "lucide-react";
 
 const galleryImages = [
+  { src: muhaisnahWellness, title: "Muhaisnah Gym and Wellness Facilities", category: "Branches" },
   { src: deira_image, title: "Cardio Zone", category: "Equipment" },
   { src: gallery1, title: "Cardio Zone", category: "Equipment" },
   { src: deiraBranch, title: "Cardio Zone", category: "Equipment" },
