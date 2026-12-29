@@ -1,9 +1,12 @@
 import { ExternalLink, MapPin, Phone } from "lucide-react";
 import { branches } from "./contactBranchData";
+import GymChatbot from "./GymChatbot";
+import WhatsAppButton from "./WhatsAppButton";
+import type { EnquiryBranch } from "@/lib/whatsapp";
 
 const myMapsEmbedUrl = "https://www.google.com/maps/d/embed?mid=1HuU4rousZOfD25ygPhmetsHEoJPBdHM&ehbc=2E312F";
 
-const ContactBranches = () => (
+const ContactBranches = ({ branch }: { branch?: EnquiryBranch }) => (
   <section aria-labelledby="contact-branches-heading" className="bg-secondary/20 py-16 md:py-20">
     <div className="container mx-auto px-4">
       <div className="mb-8 text-center">
@@ -23,6 +26,10 @@ const ContactBranches = () => (
             </div>
           </article>
         ))}
+      </div>
+      <div className="mt-6 flex flex-wrap items-center justify-end gap-4" aria-label="Contact options">
+        <GymChatbot inline />
+        <WhatsAppButton branch={branch} chooseBranch inline />
       </div>
       <div className="mt-6 h-[340px] overflow-hidden rounded-2xl border border-border bg-card md:h-[480px]">
         <iframe src={myMapsEmbedUrl} title="365 Fitness branch locations" loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" className="h-full w-full border-0" />

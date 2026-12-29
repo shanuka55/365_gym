@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { lazy, Suspense, useEffect, useState } from "react";
 import ScrollToTop from "./components/ScrollToTop";
 import RouteErrorBoundary from "./components/RouteErrorBoundary";
@@ -32,6 +32,11 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const Tracker = () => {
   usePageTracking();
   return null;
+};
+
+const FloatingGymChat = () => {
+  const { pathname } = useLocation();
+  return pathname.replace(/\/$/, "") === siteRoutes.Contact.path ? null : <GymChatbot />;
 };
 
 const useRenderAfterIdle = () => {
@@ -75,7 +80,7 @@ const App = () => {
       {renderDeferredUi && (
         <Suspense fallback={null}>
           <Toaster />
-          <GymChatbot />
+          <FloatingGymChat />
         </Suspense>
       )}
       <RouteErrorBoundary>
