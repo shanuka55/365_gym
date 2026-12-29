@@ -1,8 +1,7 @@
-﻿import { ExternalLink, MapPin, Phone } from "lucide-react";
+import { ExternalLink, MapPin, Phone } from "lucide-react";
 import { branches } from "./contactBranchData";
 
-// Paste the published My Maps iframe src here once both verified branches are added.
-const myMapsEmbedUrl: string | null = null;
+const myMapsEmbedUrl = "https://www.google.com/maps/d/embed?mid=1HuU4rousZOfD25ygPhmetsHEoJPBdHM&ehbc=2E312F";
 
 const ContactBranches = () => (
   <section aria-labelledby="contact-branches-heading" className="bg-secondary/20 py-16 md:py-20">
@@ -26,11 +25,7 @@ const ContactBranches = () => (
         ))}
       </div>
       <div className="mt-6 h-[340px] overflow-hidden rounded-2xl border border-border bg-card md:h-[480px]">
-        {myMapsEmbedUrl ? (
-          <iframe src={myMapsEmbedUrl} title="Map of 365 Fitness Deira and Muhaisnah branches" loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" className="h-full w-full border-0" />
-        ) : (
-          <div className="flex h-full items-center justify-center p-6 text-center text-muted-foreground">Use the Google Maps links above for directions to either branch.</div>
-        )}
+        <iframe src={myMapsEmbedUrl} title="365 Fitness branch locations" loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" className="h-full w-full border-0" />
       </div>
     </div>
   </section>
