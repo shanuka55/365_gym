@@ -79,3 +79,6 @@
   .gym-chat-icon:has(.lucide-minus) { display: none; }
   .gym-chat-coach { width: 64px; }
 }
+
+/* Keep Contact page launchers in the flow above the map. */
+.gym-chat.gym-chat-inline { position: relative; right: auto; bottom: auto; }

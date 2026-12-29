@@ -28,7 +28,7 @@ function findTopic(text: string): Topic {
   return "fallback";
 }
 
-export default function GymChatbot() {
+export default function GymChatbot({ inline = false }: { inline?: boolean }) {
   const { i18n } = useTranslation();
   const [language, setLanguage] = useState<"en" | "ar">(() => i18n.language.startsWith("ar") ? "ar" : "en");
   const [open, setOpen] = useState(false);
@@ -77,7 +77,7 @@ export default function GymChatbot() {
     { topic: "trial" as const, icon: Dumbbell, text: ar ? "هل يمكنني حجز تجربة مجانية؟" : "Can I book a free trial?" },
   ];
 
-  return <div ref={chatRef} className="gym-chat" dir={ar ? "rtl" : "ltr"}>
+  return <div ref={chatRef} className={`gym-chat${inline ? " gym-chat-inline" : ""}`} dir={ar ? "rtl" : "ltr"}>
     {open && <section id="gym-chat-panel" className="gym-chat-panel" role="dialog" aria-labelledby="gym-chat-title" onKeyDown={event => { if (event.key === "Escape") { event.stopPropagation(); close(); } }}>
       <header className="gym-chat-header">
         <div className="gym-chat-avatar"><Dumbbell size={25} /></div>

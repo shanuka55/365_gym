@@ -5,9 +5,10 @@ import { enquiryBranches, generalEnquiryUrl, type EnquiryBranch } from "@/lib/wh
 type WhatsAppButtonProps = {
   branch?: EnquiryBranch;
   chooseBranch?: boolean;
+  inline?: boolean;
 };
 
-const WhatsAppButton = ({ branch, chooseBranch = false }: WhatsAppButtonProps) => {
+const WhatsAppButton = ({ branch, chooseBranch = false, inline = false }: WhatsAppButtonProps) => {
   const [chooserOpen, setChooserOpen] = useState(false);
   const openEnquiry = (selectedBranch: EnquiryBranch) => {
     const message = "Hi 365 Fitness! I'd like to know more about membership options.";
@@ -36,14 +37,14 @@ const WhatsAppButton = ({ branch, chooseBranch = false }: WhatsAppButtonProps) =
       <button
         type="button"
         onClick={handleClick}
-        className="fixed bottom-8 right-8 z-50 bg-primary hover:bg-primary/90 text-primary-foreground p-4 rounded-full shadow-glow-lg hover:shadow-glow animate-pulse-glow transition-all duration-300 hover:scale-110 group"
+        className={`${inline ? "relative" : "fixed bottom-8 right-8"} z-50 bg-primary hover:bg-primary/90 text-primary-foreground p-4 rounded-full shadow-glow-lg hover:shadow-glow animate-pulse-glow transition-all duration-300 hover:scale-110 group`}
         aria-label={chooseBranch || branch ? "General membership enquiries on WhatsApp" : "Contact us on WhatsApp"}
         aria-expanded={chooseBranch && !branch ? chooserOpen : undefined}
       >
         <MessageCircle className="h-7 w-7 group-hover:rotate-12 transition-transform duration-300" />
       
         {/* Ripple Effect */}
-        <span className="absolute inset-0 rounded-full bg-primary/30 animate-ping" />
+        {!inline && <span className="absolute inset-0 rounded-full bg-primary/30 animate-ping" />}
       </button>
     </>
   );
