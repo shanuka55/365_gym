@@ -4,7 +4,7 @@ import GymChatbot from "./GymChatbot";
 import WhatsAppButton from "./WhatsAppButton";
 import type { EnquiryBranch } from "@/lib/whatsapp";
 
-const myMapsEmbedUrl = "https://www.google.com/maps/d/embed?mid=1HuU4rousZOfD25ygPhmetsHEoJPBdHM&ehbc=2E312F";
+const myMapsEmbedUrl = "https://www.google.com/maps/d/embed?mid=1HuU4rousZOfD25ygPhmetsHEoJPBdHM&ehbc=2E312F&noprof=1";
 
 const ContactBranches = ({ branch }: { branch?: EnquiryBranch }) => (
   <section aria-labelledby="contact-branches-heading" className="bg-secondary/20 py-16 md:py-20">
