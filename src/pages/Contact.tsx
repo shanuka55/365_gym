@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ContactBranches from "@/components/ContactBranches";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import contactHero2 from "@/assets/contact-img-01.webp";
 import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
@@ -257,6 +258,7 @@ Message: ${formData.message}`;
             </div>
           </div>
         </section>
+        <ContactBranches />
       </main>
       <Footer />
       <WhatsAppButton branch={branch || undefined} chooseBranch />
